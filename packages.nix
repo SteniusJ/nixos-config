@@ -10,7 +10,7 @@
   };
 
   environment.systemPackages = with pkgs; [
-    discord-canary
+    #discord-canary
     kitty
     pear-desktop
     gimp
