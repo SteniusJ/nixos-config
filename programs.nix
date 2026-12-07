@@ -5,7 +5,6 @@
   programs.dconf.enable = true;
   programs.firefox.enable = true;
   programs.noctalia.enable = true;
-  programs.git.enable = true;
   programs.yazi.enable = true;
 
   programs.steam = {
@@ -57,5 +56,14 @@
   };
   users.extraUsers.${local.username} = {
     shell = pkgs.zsh;
+  };
+
+  programs.git = {
+    enable = true;
+    config = {
+      user.name = local.gitname;
+      user.email = local.email;
+      init.defaultBranch = "main";
+    };
   };
 }

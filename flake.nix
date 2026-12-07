@@ -4,11 +4,6 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     hytale-launcher.url = "github:JPyke3/hytale-launcher-nix";
 
     # This and related are a placeholder fix for broken new discord canary which is blocking updates
@@ -28,7 +23,6 @@
       specialArgs = {inherit inputs local;};
       modules = [
         ./configuration.nix
-        inputs.home-manager.nixosModules.default
         {
           environment.systemPackages = [
             hytale-launcher.packages.x86_64-linux.default

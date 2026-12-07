@@ -29,6 +29,6 @@
       xdg-desktop-portal-wlr
     ];
   };
-  
-  #services.upower.enable = true;
+
+  services.dbus.packages = [ pkgs.dconf ];
 }

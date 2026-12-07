@@ -13,7 +13,6 @@
       ./programs.nix
       ./packages.nix
       ./vr-hotspot.nix
-      inputs.home-manager.nixosModules.default
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -86,15 +85,12 @@
     packages = with pkgs; [];
   };
 
-  home-manager = {
-    extraSpecialArgs = { inherit inputs; };
-    users = {
-      "${local.username}" = {
-        _module.args.local = local;
-        imports = [ ./home.nix ];
-      };
-    };
-  };
+  # Setup symlinks from dotfiles directory to .config locations
+  systemd.tmpfiles.rules = [
+    "d ${local.home}.config 0755 ${local.username} users - -"
+  ] ++ map
+    (name: "L+ ${local.home}/.config/${name} - - - - ${local.home}${local.nixos-config-location}/dotfiles/${name}")
+    [ "helix" "mango" "kitty" "noctalia" ];
 
   fileSystems = {
     "/mnt/SSD" = {

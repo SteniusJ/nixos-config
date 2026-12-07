@@ -26,7 +26,9 @@
     multiviewer-for-f1
     (ffmpeg-full.override { withUnfree = true; })
     protonup-qt
-    wine
+    wineWow64Packages.stable
+    winetricks
+    protontricks
     razergenie
     (blender.override { cudaSupport = true; })
     usbutils
@@ -35,6 +37,9 @@
     libreoffice
     unzip
     wget
+
+    capitaine-cursors
+    gnome-themes-extra
   ];
 
   fonts.packages = with pkgs; [
