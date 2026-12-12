@@ -10,7 +10,7 @@
   };
 
   environment.systemPackages = with pkgs; [
-    #discord-canary
+    discord-canary
     kitty
     pear-desktop
     gimp
@@ -37,6 +37,7 @@
     libreoffice
     unzip
     wget
+    mpv
 
     capitaine-cursors
     gnome-themes-extra

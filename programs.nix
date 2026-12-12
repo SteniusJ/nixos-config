@@ -34,6 +34,7 @@
       pkgs = "hx ~/${local.nixos-config-location}/packages.nix";
       nix-conf = "cd /home/${local.username}/${local.nixos-config-location}; ls";
       nix-shell = "nix-shell --run zsh";
+      nix-clean = "sudo nix-collect-garbage --delete-older-than '15d'";
       vr-hotspot-up = ''
         nmcli radio wifi on;
         nmcli connection up "VR Hotspot";
